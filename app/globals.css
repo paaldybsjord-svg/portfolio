@@ -3,8 +3,8 @@
 @tailwind utilities;
 
 :root {
-  --background: #f8f7f4;
-  --foreground: #1a2438;
+  --background: #eef2f8;
+  --foreground: #0f1e3d;
 }
 
 body {

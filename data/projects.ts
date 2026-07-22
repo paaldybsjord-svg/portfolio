@@ -4,29 +4,35 @@ export interface Project {
   tags: string[];
   image?: string; // TODO: add screenshot paths to /public/images/
   link?: string;
+  internal?: boolean; // set true when link points to another page on this site
 }
 
 const projects: Project[] = [
   {
-    title: 'Automation Dashboard',
+    title: 'Päuli Production',
     description:
-      'An Alteryx-powered reporting pipeline that aggregates data from multiple sources into an interactive Power BI dashboard, reducing manual reporting time by 80%.',
-    tags: ['Alteryx', 'Power BI', 'SQL', 'Process Automation'],
-    // TODO: add link to live dashboard or case-study page
+      'Personal video production work — filming and editing travel and lifestyle films. See the private video archive for a selection of finished pieces.',
+    tags: ['Video Production', 'DaVinci Resolve', 'Creative'],
+    image: '/images/ProductionLogo.png',
+    link: '/videos',
+    internal: true,
   },
   {
-    title: 'Web App — Claude API',
+    title: 'This Portfolio Website',
     description:
-      'A lightweight web application built on top of the Anthropic Claude API. Demonstrates prompt engineering, streaming responses, and a clean chat interface.',
-    tags: ['Next.js', 'TypeScript', 'Claude API', 'Tailwind CSS'],
-    // TODO: add link to GitHub repo or live demo
+      'This site itself — built with Next.js and TypeScript, styled with Tailwind CSS, deployed on Cloudflare Pages, and built with the help of Claude as an AI pair-programmer.',
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Cloudflare Pages'],
+    image: '/images/webpage.png',
+    // TODO: add link once deployed to paaldybsjord.com (or a GitHub repo link if you make the source public)
   },
+  // TODO: add the two Android apps once you share the name, one-line description,
+  // and Google Play Store link for each (and GitHub link too, if you want to include that)
   {
-    title: 'DaVinci Resolve Fusion Effect',
+    title: 'More to Come',
     description:
-      'A custom Fusion macro for DaVinci Resolve that automates a multi-step colour-grading workflow, packaged as a reusable effect for video editors.',
-    tags: ['DaVinci Resolve', 'Fusion', 'Lua', 'Video Production'],
-    // TODO: add link to download or tutorial
+      "A few more projects are currently in progress and not quite ready to share yet. I'll add them here once they're further along.",
+    tags: [],
+    image: '/images/moretocome.png',
   },
 ];
 

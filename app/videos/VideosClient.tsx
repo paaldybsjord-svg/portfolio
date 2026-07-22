@@ -38,6 +38,12 @@ export default function VideosClient() {
     }
   }
 
+  function handleLogout() {
+    sessionStorage.removeItem(SESSION_KEY);
+    setUnlocked(false);
+    setInput('');
+  }
+
   if (checking) return null;
 
   if (!unlocked) {
@@ -56,7 +62,7 @@ export default function VideosClient() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Password"
               autoFocus
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg text-navy placeholder-muted focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent bg-white"
+              className="w-full px-4 py-3 border border-slate-300 rounded-lg text-navy placeholder-muted focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent bg-white"
             />
             {error && <p className="text-red-500 text-sm">{error}</p>}
             <button
@@ -72,15 +78,23 @@ export default function VideosClient() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-6 py-20">
-      <div className="mb-12">
-        <h1 className="text-4xl font-bold text-navy mb-3">Video Archive</h1>
-        <p className="text-muted">Private collection — accessible by invitation only.</p>
+    <div className="max-w-7xl mx-auto px-6 py-20">
+      <div className="mb-12 flex items-start justify-between gap-6">
+        <div>
+          <h1 className="text-4xl font-bold text-navy mb-3">Video Archive</h1>
+          <p className="text-muted">Private collection — accessible by invitation only.</p>
+        </div>
+        <button
+          onClick={handleLogout}
+          className="flex-shrink-0 px-4 py-2 border border-slate-300 text-charcoal text-sm font-medium rounded hover:border-accent hover:text-accent transition-colors"
+        >
+          Log out
+        </button>
       </div>
-      <div className="grid md:grid-cols-2 gap-8">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {videos.map((video) => (
-          <article key={video.id} className="space-y-3">
-            <div className="aspect-video rounded-xl overflow-hidden bg-gray-200 shadow">
+          <article key={video.id} className="space-y-2">
+            <div className="aspect-video rounded-xl overflow-hidden bg-slate-200 shadow">
               <iframe
                 src={`https://www.youtube.com/embed/${video.youtubeId}`}
                 title={video.title}
@@ -92,7 +106,9 @@ export default function VideosClient() {
             <div>
               <h2 className="font-semibold text-navy">{video.title}</h2>
               <p className="text-xs text-muted mt-0.5">{formatDate(video.date)}</p>
-              <p className="text-sm text-charcoal mt-1 leading-relaxed">{video.description}</p>
+              {video.description && (
+                <p className="text-sm text-charcoal mt-1 leading-relaxed">{video.description}</p>
+              )}
             </div>
           </article>
         ))}

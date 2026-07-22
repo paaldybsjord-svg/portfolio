@@ -11,11 +11,11 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: 'Paal Dybsjord',
-  description: 'Finance & Transformation professional based in Zürich → Oslo.',
+  description: 'Asset Management operations professional specialising in data quality, control, and automation. Based in Zürich, relocating to Norway.',
   metadataBase: new URL('https://paaldybsjord.com'),
   openGraph: {
     title: 'Paal Dybsjord',
-    description: 'Finance & Transformation professional based in Zürich → Oslo.',
+    description: 'Asset Management operations professional specialising in data quality, control, and automation. Based in Zürich, relocating to Norway.',
     url: 'https://paaldybsjord.com',
     siteName: 'Paal Dybsjord',
   },

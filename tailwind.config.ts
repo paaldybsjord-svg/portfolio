@@ -9,12 +9,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        navy: '#1a2438',
-        charcoal: '#2d3748',
+        navy: '#0f1e3d',
+        ink: '#081127',
+        charcoal: '#334155',
         accent: '#2563eb',
+        'accent-light': '#3b82f6',
         'accent-dark': '#1d4ed8',
-        offwhite: '#f8f7f4',
-        muted: '#6b7280',
+        offwhite: '#eef2f8',
+        muted: '#64748b',
       },
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],

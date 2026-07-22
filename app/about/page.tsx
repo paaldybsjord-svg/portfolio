@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 export const metadata = {
   title: 'About — Paal Dybsjord',
 };
@@ -6,13 +8,13 @@ const skills = [
   'Alteryx',
   'Power BI',
   'Excel / VBA',
-  'Agile / SAFe',
-  'Change Management',
-  'Process Automation',
-  'Financial Reporting',
-  'Stakeholder Engagement',
+  'Python',
   'SQL',
-  'Python (basics)',
+  'Data Quality & Control',
+  'Process Automation',
+  'LEAN',
+  'Agile / Scrum',
+  'Change Management',
 ];
 
 const education = [
@@ -20,19 +22,19 @@ const education = [
     degree: 'MSc International Business',
     institution: 'Aston Business School',
     location: 'Birmingham, UK',
-    period: '2018 – 2019',
+    period: '2013 – 2014',
   },
   {
-    degree: 'Exchange Programme',
+    degree: 'Exchange Semester',
     institution: 'Universidade Católica Portuguesa',
     location: 'Lisbon, Portugal',
-    period: '2017',
+    period: '2012',
   },
   {
     degree: 'BSc Business Administration',
     institution: 'BI Norwegian Business School',
     location: 'Oslo, Norway',
-    period: '2015 – 2018',
+    period: '2009 – 2013',
   },
 ];
 
@@ -45,32 +47,42 @@ export default function About() {
       <div className="grid md:grid-cols-3 gap-12 mb-16">
         {/* Photo */}
         <div className="md:col-span-1 flex md:justify-start justify-center">
-          <div className="w-56 h-56 md:w-full md:h-72 rounded-xl bg-gray-200 flex flex-col items-center justify-center text-muted text-sm gap-2 shadow">
-            {/* TODO: replace with <Image src="/images/about-photo.jpg" alt="Paal Dybsjord" fill className="object-cover" /> */}
-            <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-            </svg>
-            <code className="text-xs">/public/images/about-photo.jpg</code>
+          <div className="relative w-56 h-56 md:w-full md:h-72 rounded-xl overflow-hidden bg-slate-200 shadow">
+            <Image
+              src="/images/about-photo.jpg"
+              alt="Paal Dybsjord"
+              fill
+              className="object-cover object-[50%_20%]"
+            />
           </div>
         </div>
 
         {/* Bio text */}
         <div className="md:col-span-2 space-y-4 text-charcoal leading-relaxed">
-          {/* TODO: replace with your actual bio */}
           <p>
-            I am a finance and transformation professional with experience across financial
-            reporting, process automation, and cross-functional change programmes in
-            international organisations. Currently based between Zürich and Oslo, I work
-            at the intersection of finance, data, and technology.
+            I am a business and technology professional with more than 10 years of experience
+            in regulated financial environments, primarily within UBS Asset Management.
+            Throughout my career, I have worked at the intersection of business, technology,
+            and operations, delivering data-driven analysis, process improvements, and large
+            transformation initiatives where quality, precision, and clear decision-making are
+            essential. Currently based in Zurich, Switzerland with my wife and our family, and
+            we are preparing for our next chapter as we relocate to Norway.
           </p>
           <p>
-            My background spans roles in financial planning and analysis, reporting
-            excellence, and ERP transformation. I bring both analytical rigour and a
-            pragmatic, people-first approach to delivering change that sticks.
+            My experience spans data quality, automation, project delivery, and operational
+            governance. Throughout my career, I have focused on simplifying complex processes,
+            improving data quality, and delivering practical solutions that reduce manual
+            effort and create lasting improvements. Experience across settlement, portfolio
+            control, fund operations, and global service teams has given me a broad
+            understanding of how business, technology, and operations come together to deliver
+            successful change.
           </p>
           <p>
-            Outside of work, I am interested in video production, software development,
-            and endurance sports.
+            Outside work, you&apos;ll most often find me spending time with my wife and our
+            family, exploring the mountains through hiking and skiing, or staying active
+            through endurance sports. I also enjoy creative side projects, particularly video
+            production and software development, as a way to keep learning and challenge
+            myself in different ways.
           </p>
         </div>
       </div>
@@ -82,7 +94,7 @@ export default function About() {
           {skills.map((skill) => (
             <span
               key={skill}
-              className="px-4 py-2 bg-white border border-gray-200 rounded-full text-sm text-charcoal font-medium shadow-sm"
+              className="px-4 py-2 bg-white border border-slate-200 rounded-full text-sm text-charcoal font-medium shadow-sm"
             >
               {skill}
             </span>

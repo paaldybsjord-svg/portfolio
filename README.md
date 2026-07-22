@@ -50,6 +50,19 @@ Make sure the YouTube video is set to **unlisted** so it won't appear in search 
 
 ---
 
+## Adding a personal photo
+
+Drop the image in `/public/images/personal/` and edit [`data/personal.ts`](data/personal.ts) and add an object:
+
+```ts
+{
+  caption: 'Hiking in the Alps',
+  image: '/images/personal/hiking.jpg', // omit to show a placeholder tile
+}
+```
+
+---
+
 ## Changing the video password
 
 Update `NEXT_PUBLIC_VIDEO_PASSWORD` in `.env.local` (local dev) and in the Cloudflare Pages environment variables (production).
