@@ -41,23 +41,25 @@ export default function Navbar() {
         <ul className="hidden md:flex items-center gap-8">
           {links.map(({ href, label, private: priv }) => {
             const active = pathname === href;
+            const className = `flex items-center gap-1 text-sm font-medium transition-colors ${
+              active ? 'text-accent-light' : 'text-slate-300 hover:text-accent-light'
+            }`;
             return (
               <li key={href}>
-                <Link
-                  href={href}
-                  className={`flex items-center gap-1 text-sm font-medium transition-colors ${
-                    active
-                      ? 'text-accent-light'
-                      : 'text-slate-300 hover:text-accent-light'
-                  }`}
-                >
-                  {label}
-                  {priv && (
+                {priv ? (
+                  // Plain <a> forces a full page request instead of Next.js client-side
+                  // navigation, so Cloudflare Access always gets a chance to intercept it.
+                  <a href={href} className={className}>
+                    {label}
                     <span className="text-slate-500 text-xs" title="Password protected">
                       🔒
                     </span>
-                  )}
-                </Link>
+                  </a>
+                ) : (
+                  <Link href={href} className={className}>
+                    {label}
+                  </Link>
+                )}
               </li>
             );
           })}
@@ -85,18 +87,21 @@ export default function Navbar() {
           <ul className="flex flex-col gap-4">
             {links.map(({ href, label, private: priv }) => {
               const active = pathname === href;
+              const className = `flex items-center gap-1 text-sm font-medium transition-colors ${
+                active ? 'text-accent-light' : 'text-slate-300 hover:text-accent-light'
+              }`;
               return (
                 <li key={href}>
-                  <Link
-                    href={href}
-                    onClick={() => setOpen(false)}
-                    className={`flex items-center gap-1 text-sm font-medium transition-colors ${
-                      active ? 'text-accent-light' : 'text-slate-300 hover:text-accent-light'
-                    }`}
-                  >
-                    {label}
-                    {priv && <span className="text-slate-500 text-xs">🔒</span>}
-                  </Link>
+                  {priv ? (
+                    <a href={href} className={className}>
+                      {label}
+                      <span className="text-slate-500 text-xs">🔒</span>
+                    </a>
+                  ) : (
+                    <Link href={href} onClick={() => setOpen(false)} className={className}>
+                      {label}
+                    </Link>
+                  )}
                 </li>
               );
             })}
