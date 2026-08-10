@@ -86,7 +86,7 @@ const education = [
     dissertation: {
       title: 'Apple vs. Samsung in the Smartphone Market',
       distinction: true,
-      file: '/dissertation.pdf', // TODO: replace with the real filename once added to /public
+      file: '/Dissertation- Final.pdf',
     },
   },
   {

@@ -8,8 +8,8 @@ import { useState } from 'react';
 const links = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
-  { href: '/personal', label: 'Personal' },
   { href: '/cv', label: 'CV' },
+  { href: '/personal', label: 'Personal' },
   { href: '/projects', label: 'Projects' },
   { href: '/videos', label: 'Videos', private: true },
 ];

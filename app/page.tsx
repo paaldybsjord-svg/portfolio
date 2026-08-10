@@ -19,19 +19,19 @@ const quickLinks = [
     ),
   },
   {
-    href: '/projects',
-    label: 'Projects',
-    desc: 'Selected work and side projects.',
-    icon: (
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
-    ),
-  },
-  {
     href: '/personal',
     label: 'Outside of Office',
     desc: 'Hiking, skiing, family, and life beyond work.',
     icon: (
       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3.75 19.5l6-10.5 4.5 7.5m-1.5-3l2.25-4.5 5.25 10.5H3.75" />
+    ),
+  },
+  {
+    href: '/projects',
+    label: 'Projects',
+    desc: 'Personal side projects and things I build for fun.',
+    icon: (
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
     ),
   },
 ];
