@@ -78,6 +78,13 @@ const videos: Video[] = [
     description: '',
     youtubeId: 'KXeRR_ixlII',
   },
+  {
+    id: '11',
+    title: 'Wedding - 2024',
+    date: '2024-07-27',
+    description: '',
+    youtubeId: 'J8J8L4-zJxk',
+  },
 ];
 
 export default [...videos].sort(
